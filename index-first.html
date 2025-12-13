@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snow Tree Pros | Expert Tree Care in New Orleans | 20 Years Experience</title>
+    <meta name="description" content="Professional climbing arborist with 20 years experience in New Orleans. Technical tree removal, pruning, and outdoor carpentry. Fully insured & licensed. Call (504) 252-8493 for your free quote!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --old-gold: #D3BC8D;
+            --saints-black: #101820;
+            --lsu-purple: #47167C;
+            --lsu-gold: #FDD023;
+            --white: #FDFDFD;
+            --warm-cream: #F5F2E8;
+            --charcoal: #2c2c2c;
+            --gold-dark: #C5A572;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            line-height: 1.6;
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+
+        /* Decorative wrought iron inspired background pattern */
+        .ornate-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 20% 20%, var(--lsu-purple) 1px, transparent 1px),
+                radial-gradient(circle at 80% 60%, var(--old-gold) 1px, transparent 1px);
+            background-size: 60px 60px, 40px 40px;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--white) 0%, var(--warm-cream) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .logo {
+            width: 280px;
+            height: auto;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 4px 12px rgba(16, 24, 32, 0.15));
+            animation: logoFloat 3s ease-in-out infinite alternate;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--saints-black);
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .experience {
+            font-size: 1.2rem;
+            color: var(--lsu-purple);
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--saints-black) 0%, #1a1f28 100%);
+            color: var(--lsu-gold);
+            padding: 1.2rem 2.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(16, 24, 32, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(253,208,35,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(16, 24, 32, 0.4);
+            background: linear-gradient(135deg, var(--lsu-purple) 0%, #5a1d95 100%);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .phone-number {
+            display: block;
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--saints-black);
+            font-weight: 700;
+            margin: 1.5rem 0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .phone-number:hover {
+            color: var(--lsu-purple);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 6rem 2rem;
+            background: var(--white);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--old-gold), transparent);
+        }
+
+        .services-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            color: var(--saints-black);
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .service-card {
+            background: var(--warm-cream);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            border-left: 4px solid var(--lsu-gold);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            border-left-color: var(--lsu-purple);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--saints-black);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--charcoal);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            background: linear-gradient(135deg, var(--saints-black) 0%, #1a1f28 100%);
+            color: var(--white);
+            padding: 6rem 2rem;
+            position: relative;
+        }
+
+        .why-choose .ornate-bg {
+            opacity: 0.1;
+        }
+
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .credential {
+            padding: 2rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .credential-icon {
+            font-size: 3rem;
+            color: var(--lsu-gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .credential h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        /* Local Flavor Section */
+        .local-flavor {
+            background: var(--warm-cream);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .local-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .local-flavor h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--saints-black);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .local-flavor p {
+            font-size: 1.2rem;
+            color: var(--charcoal);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--old-gold);
+            font-weight: 700;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            font-size: 1.2rem;
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--old-gold);
+        }
+
+        .hours {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes logoFloat {
+            from {
+                transform: translateY(0px);
+            }
+            to {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1rem;
+                min-height: 100vh;
+            }
+
+            .logo {
+                width: 220px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .credentials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-details {
+                gap: 1.5rem;
+            }
+
+            .phone-number {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus states for accessibility */
+        .cta-button:focus,
+        .phone-number:focus,
+        .contact-item:focus {
+            outline: 3px solid var(--lsu-gold);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="ornate-bg"></div>
+            <div class="hero-content">
+                <img src="logo.jpg" alt="Snow Tree Pros Logo" class="logo">
+                
+                <h1>Expert Tree Care in the Big Easy</h1>
+                <p class="tagline">Professional climbing arborist serving New Orleans with technical tree removal, pruning, and outdoor carpentry that respects both your property and our beautiful live oaks.</p>
+                <p class="experience">20 Years Experience • Fully Licensed & Insured</p>
+                
+                <a href="tel:+15042528493" class="phone-number">(504) 252-8493</a>
+                <a href="tel:+15042528493" class="cta-button">Get Your Free Quote</a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services">
+            <div class="ornate-bg"></div>
+            <div class="services-container">
+                <h2 class="section-title">What We Do Right</h2>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Technical Tree Removal</h3>
+                        <p>Complex removals near powerlines, houses, and delicate landscaping. We use non-invasive climbing techniques that protect your property while safely removing even the most challenging trees.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h3>Expert Tree Pruning</h3>
+                        <p>Proper pruning that maintains tree health and structure. From crown cleaning to storm preparation, we know how to keep your trees strong and beautiful in our Gulf Coast climate.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h3>Tree Health Diagnosis</h3>
+                        <p>20 years of experience reading what trees are telling us. Disease identification, pest management, and preventive care to keep your green investments healthy and thriving.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h3>Storm Damage Response</h3>
+                        <p>Quick response for hurricane and storm cleanup. Emergency tree removal and damage assessment when Mother Nature shows out. We know how urgent these situations can be.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h3>Outdoor Carpentry</h3>
+                        <p>Custom fences, decks, and outdoor structures built to last in Louisiana weather. Quality craftsmanship that complements your landscape and stands up to our humidity.</p>
+                    </div>
+                    
+                    <div class="service-card">
+                        <h3>Commercial & Residential</h3>
+                        <p>From backyard beautification to commercial property maintenance. We handle projects of all sizes with the same attention to safety and quality workmanship.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Section -->
+        <section class="why-choose">
+            <div class="ornate-bg"></div>
+            <div class="services-container">
+                <h2 class="section-title" style="color: var(--white);">Why Y'all Choose Snow Tree Pros</h2>
+                
+                <div class="credentials-grid">
+                    <div class="credential">
+                        <span class="credential-icon">🏆</span>
+                        <h4>20 Years Experience</h4>
+                        <p>Two decades of climbing, cutting, and caring for New Orleans trees</p>
+                    </div>
+                    
+                    <div class="credential">
+                        <span class="credential-icon">🛡️</span>
+                        <h4>Fully Licensed & Insured</h4>
+                        <p>Complete coverage and professional credentials for your peace of mind</p>
+                    </div>
+                    
+                    <div class="credential">
+                        <span class="credential-icon">🌳</span>
+                        <h4>Non-Invasive Climbing</h4>
+                        <p>Technical expertise that protects your trees, property, and landscape</p>
+                    </div>
+                    
+                    <div class="credential">
+                        <span class="credential-icon">⚡</span>
+                        <h4>Emergency Response</h4>
+                        <p>Available when storms hit and you need help fast</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Local Flavor Section -->
+        <section class="local-flavor">
+            <div class="local-content">
+                <h2>Born and Raised on Tree Work</h2>
+                <p>Look, anybody can swing a chainsaw around, but it takes real knowledge to understand how our live oaks behave, what our soil does to root systems, and how to work around those historic properties that make New Orleans special.</p>
+                <p>We respect both the trees and the neighborhoods they live in. Whether you're dealing with storm damage in the Bywater or need routine maintenance in Metairie, we bring the same careful attention to every job.</p>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact">
+            <div class="contact-info">
+                <h2>Ready to Get Started?</h2>
+                <div class="contact-details">
+                    <a href="tel:+15042528493" class="contact-item phone-number">(504) 252-8493</a>
+                    <a href="mailto:Snowtreenola@gmail.com" class="contact-item">Snowtreenola@gmail.com</a>
+                    <p class="contact-item">Serving Greater New Orleans Area</p>
+                </div>
+                
+                <div class="hours">
+                    <h4>Available When You Need Us</h4>
+                    <p>Always open for emergencies • Regular hours by appointment</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Smooth scrolling for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all service cards
+        document.querySelectorAll('.service-card, .credential').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Phone number click tracking (for analytics)
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+            link.addEventListener('click', function() {
+                // Add your analytics tracking code here
+                console.log('Phone number clicked');
+            });
+        });
+    </script>
+</body>
+</html>

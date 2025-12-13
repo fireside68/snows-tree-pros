@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Louisiana Color Variables */
+:root {
+  --old-gold: #D3BC8D;
+  --saints-black: #101820;
+  --lsu-purple: #47167C;
+  --lsu-gold: #FDD023;
+  --tulane-green: #006747;
+  --white: #FDFDFD;
+}
+
+/* Ken Burns zoom/pan animation for hero slideshow */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  100% {
+    transform: scale(1.15) translate(-2%, -1%);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns 7s ease-out forwards;
+}
+
+/* Alternative Ken Burns variations */
+@keyframes ken-burns-zoom-out {
+  0% {
+    transform: scale(1.15) translate(-2%, -1%);
+  }
+
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+@keyframes ken-burns-pan-right {
+  0% {
+    transform: scale(1.1) translate(-3%, 0);
+  }
+
+  100% {
+    transform: scale(1.1) translate(1%, 0);
+  }
+}
+
+@keyframes ken-burns-pan-up {
+  0% {
+    transform: scale(1.1) translate(0, 2%);
+  }
+
+  100% {
+    transform: scale(1.1) translate(0, -2%);
+  }
+}
+
+/* Custom New Orleans inspired decorative elements */
+@keyframes float-fleur {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float-fleur {
+  animation: float-fleur 4s ease-in-out infinite;
+}
+
+/* Gradient for Louisiana gold effect */
+.bg-nola-gold {
+  background: linear-gradient(135deg, var(--lsu-gold) 0%, var(--old-gold) 100%);
+}
+
+/* Text shadow for readability on images */
+.text-shadow-nola {
+  text-shadow: 2px 2px 4px rgba(16, 24, 32, 0.8);
+}
