@@ -1,0 +1,14 @@
+// Main SCSS entry point
+// Import order matters: variables → base → animations → components
+
+// 1. Variables (colors, spacing, fonts, breakpoints, mixins)
+@use 'variables' as *;
+
+// 2. Base styles (reset, normalize, base element styles)
+@use 'base';
+
+// 3. Animations (keyframes)
+@use 'animations';
+
+// 4. Components
+@use 'components/snow-tree-pros';
