@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Phone, Mail, Star, Check, RefreshCw, ArrowRight, Menu, X, Tree, Zap, Shield, Wrench } from 'lucide-react';
+import { MapPin, Phone, Mail, Star, Check, RefreshCw, ArrowRight, Menu, X, TreeDeciduous, Zap, Shield, Wrench } from 'lucide-react';
 
 export default function SnowTreePros() {
   const [formData, setFormData] = useState({
@@ -95,7 +95,7 @@ export default function SnowTreePros() {
       id: 'tree-removal',
       title: 'Tree Removal',
       description: 'Technical removals and non-invasive climbing for any situation',
-      icon: <Tree className="w-8 h-8" />,
+      icon: <TreeDeciduous className="w-8 h-8 text-lsu-gold" />,
       features: ['Emergency Response', 'Technical Climbing', 'Safe Removal', 'Stump Grinding']
     },
     {
@@ -501,7 +501,7 @@ export default function SnowTreePros() {
 
             <div className="bg-white/5 backdrop-blur rounded-xl p-6 border border-white/10">
               <div className="w-16 h-16 bg-lsu-gold rounded-full flex items-center justify-center mx-auto mb-4">
-                <Tree className="w-8 h-8 text-saints-black" />
+                <TreeDeciduous className="w-8 h-8 text-saints-black" />
               </div>
               <h3 className="text-xl font-bold mb-2">Non-Invasive Climbing</h3>
               <p className="text-gray-400">Technical expertise that protects your trees, property, and landscape</p>
