@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { MapPin, Phone, Mail, Star, Check, RefreshCw, ArrowRight, Menu, X, Tree, Zap, Shield, Wrench } from 'lucide-react';
+import { MapPin, Phone, Mail, Star, Check, RefreshCw, ArrowRight, Menu, X, TreePine, Zap, Shield, Wrench } from 'lucide-react';
 
 export default function SnowTreePros() {
   const [formData, setFormData] = useState({
@@ -95,7 +95,7 @@ export default function SnowTreePros() {
       id: 'tree-removal',
       title: 'Tree Removal',
       description: 'Technical removals and non-invasive climbing for any situation',
-      icon: <Tree className="w-8 h-8" />,
+      icon: <TreePine className="w-8 h-8" />,
       features: ['Emergency Response', 'Technical Climbing', 'Safe Removal', 'Stump Grinding']
     },
     {
@@ -153,27 +153,27 @@ export default function SnowTreePros() {
   }, [mobileMenuOpen]);
 
   return (
-    <div className="w-full bg-white">
+    <div className="site-container">
       {/* Navigation */}
-      <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm border-b border-gray-200">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <img src="logo.jpg" alt="Snow Tree Pros" className="h-12 w-auto" />
-            <span className="text-lg font-bold text-saints-black hidden sm:block">Snow Tree Pros</span>
+      <nav className="site-nav">
+        <div className="nav-container">
+          <div className="nav-logo-wrapper">
+            <img src="logo.jpg" alt="Snow Tree Pros" className="nav-logo" />
+            <span className="nav-logo-text">Snow Tree Pros</span>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex gap-6 lg:gap-8 text-sm font-medium">
-            <a href="#services" onClick={(e) => handleNavClick(e, 'services')} className="text-gray-700 hover:text-lsu-purple transition">Services</a>
-            <a href="#portfolio" onClick={(e) => handleNavClick(e, 'portfolio')} className="text-gray-700 hover:text-lsu-purple transition">Portfolio</a>
-            <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className="text-gray-700 hover:text-lsu-purple transition">About</a>
-            <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="text-gray-700 hover:text-lsu-purple transition">Contact</a>
+          <div className="nav-links">
+            <a href="#services" onClick={(e) => handleNavClick(e, 'services')}>Services</a>
+            <a href="#portfolio" onClick={(e) => handleNavClick(e, 'portfolio')}>Portfolio</a>
+            <a href="#about" onClick={(e) => handleNavClick(e, 'about')}>About</a>
+            <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')}>Contact</a>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-gray-700 hover:text-lsu-purple transition"
+            className="mobile-menu-button"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -181,39 +181,18 @@ export default function SnowTreePros() {
         </div>
 
         {/* Mobile Menu Dropdown */}
-        <div
-          className={`md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-200 shadow-lg transition-all duration-300 ease-in-out ${mobileMenuOpen
-              ? 'opacity-100 visible translate-y-0'
-              : 'opacity-0 invisible -translate-y-2'
-            }`}
-        >
-          <div className="px-6 py-4 space-y-1">
-            <a
-              href="#services"
-              onClick={(e) => handleNavClick(e, 'services')}
-              className="block py-3 text-gray-700 hover:text-lsu-purple hover:bg-gray-50 rounded-lg px-3 transition font-medium"
-            >
+        <div className={`mobile-menu ${mobileMenuOpen ? 'open' : 'closed'}`}>
+          <div className="mobile-menu-content">
+            <a href="#services" onClick={(e) => handleNavClick(e, 'services')}>
               Services
             </a>
-            <a
-              href="#portfolio"
-              onClick={(e) => handleNavClick(e, 'portfolio')}
-              className="block py-3 text-gray-700 hover:text-lsu-purple hover:bg-gray-50 rounded-lg px-3 transition font-medium"
-            >
+            <a href="#portfolio" onClick={(e) => handleNavClick(e, 'portfolio')}>
               Portfolio
             </a>
-            <a
-              href="#about"
-              onClick={(e) => handleNavClick(e, 'about')}
-              className="block py-3 text-gray-700 hover:text-lsu-purple hover:bg-gray-50 rounded-lg px-3 transition font-medium"
-            >
+            <a href="#about" onClick={(e) => handleNavClick(e, 'about')}>
               About
             </a>
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, 'contact')}
-              className="block py-3 bg-lsu-gold text-saints-black hover:bg-old-gold rounded-lg px-3 transition font-medium text-center mt-3"
-            >
+            <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="mobile-cta-button">
               Get a Quote
             </a>
           </div>
@@ -222,27 +201,22 @@ export default function SnowTreePros() {
 
       {/* Overlay for mobile menu */}
       {mobileMenuOpen && (
-        <div
-          className="fixed inset-0 bg-black/20 z-40 md:hidden"
-          onClick={() => setMobileMenuOpen(false)}
-        />
+        <div className="mobile-menu-overlay" onClick={() => setMobileMenuOpen(false)} />
       )}
 
       {/* Hero Section - Service Forward with Ken Burns Background */}
-      <section className="relative bg-saints-black text-white overflow-hidden">
+      <section className="hero-section">
         {/* Ken Burns Slideshow Background */}
-        <div className="absolute inset-0">
+        <div className="hero-slideshow">
           {treeWorkImages.map((image, index) => (
             <div
               key={index}
-              className={`absolute inset-0 transition-opacity duration-1000 ${index === currentImageIndex ? 'opacity-100' : 'opacity-0'
-                }`}
+              className={`slideshow-image-wrapper ${index === currentImageIndex ? 'visible' : 'hidden'}`}
             >
               <img
                 src={image.src}
                 alt=""
-                className={`w-full h-full object-cover ${index === currentImageIndex ? 'animate-ken-burns' : ''
-                  }`}
+                className={index === currentImageIndex ? 'animate-ken-burns' : ''}
                 style={{
                   transform: index === currentImageIndex ? undefined : 'scale(1)',
                 }}
@@ -250,93 +224,83 @@ export default function SnowTreePros() {
             </div>
           ))}
           {/* Dark overlay for readability */}
-          <div className="absolute inset-0 bg-saints-black/75"></div>
+          <div className="slideshow-overlay-dark"></div>
           {/* Subtle gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-saints-black/50 via-transparent to-saints-black/80"></div>
+          <div className="slideshow-overlay-gradient"></div>
         </div>
 
-        <div className="relative max-w-6xl mx-auto px-6 py-16 lg:py-24">
+        <div className="hero-content">
           {/* Top section: Logo + headline */}
-          <div className="text-center mb-12 lg:mb-16">
+          <div className="hero-header">
             {/* Logo with backdrop */}
-            <div className="relative inline-block mb-8">
+            <div className="logo-wrapper">
               {/* Frosted glass backdrop behind logo */}
-              <div className="absolute inset-0 -m-6 bg-white/10 backdrop-blur-md rounded-2xl"></div>
+              <div className="logo-backdrop"></div>
               {/* Soft glow effect */}
-              <div className="absolute inset-0 -m-8 bg-lsu-gold/10 blur-2xl rounded-full"></div>
-              <img
-                src="logo.jpg"
-                alt="Snow Tree Pros"
-                className="relative w-48 sm:w-56 md:w-64 lg:w-72 h-auto opacity-95 drop-shadow-2xl"
-              />
+              <div className="logo-glow"></div>
+              <img src="logo.jpg" alt="Snow Tree Pros" className="hero-logo" />
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 leading-tight drop-shadow-lg">
+            <h1 className="hero-title">
               Expert Tree Care in the Big Easy
             </h1>
-            <p className="text-lg text-gray-300 max-w-2xl mx-auto drop-shadow">
+            <p className="hero-subtitle">
               20 years of professional climbing arborist services. Technical tree removal, pruning, and outdoor carpentry that respects both your property and our beautiful live oaks.
             </p>
           </div>
 
           {/* Service Category Cards */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-12">
+          <div className="service-cards">
             {serviceCategories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => scrollToSection(category.id)}
-                className="group bg-white/5 backdrop-blur border border-white/10 rounded-xl p-6 text-left hover:bg-white/10 hover:border-lsu-gold/50 transition-all duration-300 hover:-translate-y-1"
+                className="service-card"
               >
-                <div className="text-lsu-gold mb-4">{category.icon}</div>
-                <h3 className="text-lg font-bold mb-2 group-hover:text-lsu-gold transition-colors">
+                <div className="service-icon">{category.icon}</div>
+                <h3 className="service-title">
                   {category.title}
                 </h3>
-                <p className="text-gray-400 text-sm mb-4">
+                <p className="service-description">
                   {category.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="service-features">
                   {category.features.map((feature, idx) => (
-                    <span
-                      key={idx}
-                      className="text-xs bg-white/10 px-2 py-1 rounded-full text-gray-300"
-                    >
+                    <span key={idx} className="feature-tag">
                       {feature}
                     </span>
                   ))}
                 </div>
-                <div className="flex items-center text-lsu-gold text-sm font-medium group-hover:gap-2 transition-all">
+                <div className="service-link">
                   <span>Learn more</span>
-                  <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 arrow-icon" />
                 </div>
               </button>
             ))}
           </div>
 
           {/* Trust indicators */}
-          <div className="flex flex-wrap justify-center gap-8 lg:gap-12 text-sm text-gray-400">
-            <div className="flex items-center gap-2">
-              <Check className="w-5 h-5 text-lsu-gold" />
+          <div className="trust-indicators">
+            <div className="indicator">
+              <Check className="w-5 h-5 check-icon" />
               <span>Licensed & Insured</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Check className="w-5 h-5 text-lsu-gold" />
+            <div className="indicator">
+              <Check className="w-5 h-5 check-icon" />
               <span>Free Estimates</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Check className="w-5 h-5 text-lsu-gold" />
+            <div className="indicator">
+              <Check className="w-5 h-5 check-icon" />
               <span>20+ Years Experience</span>
             </div>
-            <div className="flex items-center gap-2">
-              <Check className="w-5 h-5 text-lsu-gold" />
+            <div className="indicator">
+              <Check className="w-5 h-5 check-icon" />
               <span>Greater New Orleans Area</span>
             </div>
           </div>
 
           {/* Call to Action */}
-          <div className="text-center mt-12">
-            <a
-              href="tel:+15042528493"
-              className="inline-block bg-lsu-gold hover:bg-old-gold text-saints-black py-4 px-8 rounded-lg font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
-            >
+          <div className="hero-cta">
+            <a href="tel:+15042528493" className="cta-button">
               Call (504) 252-8493
             </a>
           </div>
@@ -344,66 +308,66 @@ export default function SnowTreePros() {
       </section>
 
       {/* Services Detail Sections */}
-      <section id="services" className="py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-saints-black mb-4">What We Do Right</h2>
-            <div className="w-20 h-1 bg-lsu-gold mx-auto"></div>
+      <section id="services" className="services-section">
+        <div className="services-container">
+          <div className="section-header">
+            <h2 className="section-title">What We Do Right</h2>
+            <div className="title-underline"></div>
           </div>
 
           {/* Tree Removal Section */}
-          <div id="tree-removal" className="mb-20 scroll-mt-24">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h3 className="text-2xl lg:text-3xl font-bold text-saints-black mb-4">
+          <div id="tree-removal" className="service-detail">
+            <div className="service-grid">
+              <div className="service-content">
+                <h3 className="service-detail-title">
                   Technical Tree Removal
                 </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
+                <p className="service-detail-description">
                   Complex removals near powerlines, houses, and delicate landscaping. We use non-invasive climbing techniques that protect your property while safely removing even the most challenging trees. Y'all can trust us with those big live oaks.
                 </p>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="features-grid">
                   {[
                     { type: 'Emergency Response', desc: 'Quick response when storms show out' },
                     { type: 'Technical Climbing', desc: 'Non-invasive techniques that protect your property' },
                     { type: 'Safe Removal', desc: 'Proper equipment and 20 years experience' },
                     { type: 'Stump Grinding', desc: 'Complete cleanup, roots and all' }
                   ].map((item, idx) => (
-                    <div key={idx} className="bg-gray-50 rounded-lg p-4 border-l-4 border-lsu-gold">
-                      <h4 className="font-semibold text-saints-black">{item.type}</h4>
-                      <p className="text-sm text-gray-600">{item.desc}</p>
+                    <div key={idx} className="feature-card tree-removal">
+                      <h4 className="feature-title">{item.type}</h4>
+                      <p className="feature-description">{item.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
-                <span className="text-gray-400">Tree Removal Project Image</span>
+              <div className="service-image">
+                <span>Tree Removal Project Image</span>
               </div>
             </div>
           </div>
 
           {/* Tree Health Section */}
-          <div id="tree-health" className="mb-20 scroll-mt-24">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="order-2 lg:order-1 bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
-                <span className="text-gray-400">Tree Health Assessment Image</span>
+          <div id="tree-health" className="service-detail">
+            <div className="service-grid">
+              <div className="service-image order-first">
+                <span>Tree Health Assessment Image</span>
               </div>
-              <div className="order-1 lg:order-2">
-                <h3 className="text-2xl lg:text-3xl font-bold text-saints-black mb-4">
+              <div className="service-content content-order-last">
+                <h3 className="service-detail-title">
                   Tree Health & Pruning
                 </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
+                <p className="service-detail-description">
                   Proper pruning that maintains tree health and structure. From crown cleaning to storm preparation, we know how to keep your trees strong and beautiful in our Gulf Coast climate. 20 years of reading what trees are telling us.
                 </p>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="features-grid">
                   {[
                     { type: 'Health Assessment', desc: 'Disease identification and pest management' },
                     { type: 'Expert Pruning', desc: 'Proper techniques for tree structure' },
                     { type: 'Storm Prep', desc: 'Get ready for hurricane season' },
                     { type: 'Disease Treatment', desc: 'Keep your green investments healthy' }
                   ].map((item, idx) => (
-                    <div key={idx} className="bg-gray-50 rounded-lg p-4 border-l-4 border-tulane-green">
-                      <h4 className="font-semibold text-saints-black">{item.type}</h4>
-                      <p className="text-sm text-gray-600">{item.desc}</p>
+                    <div key={idx} className="feature-card tree-health">
+                      <h4 className="feature-title">{item.type}</h4>
+                      <p className="feature-description">{item.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -412,58 +376,58 @@ export default function SnowTreePros() {
           </div>
 
           {/* Storm Emergency Section */}
-          <div id="storm-emergency" className="mb-20 scroll-mt-24">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
-                <h3 className="text-2xl lg:text-3xl font-bold text-saints-black mb-4">
+          <div id="storm-emergency" className="service-detail">
+            <div className="service-grid">
+              <div className="service-content">
+                <h3 className="service-detail-title">
                   Storm Damage & Emergency Response
                 </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
+                <p className="service-detail-description">
                   Quick response for hurricane and storm cleanup. Emergency tree removal and damage assessment when Mother Nature shows out. We know how urgent these situations can be, and we're always open when y'all need us most.
                 </p>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="features-grid">
                   {[
                     { type: '24/7 Response', desc: 'Available when storms hit' },
                     { type: 'Damage Assessment', desc: 'Quick evaluation of what needs doing' },
                     { type: 'Emergency Cleanup', desc: 'Safe removal of dangerous trees' },
                     { type: 'Insurance Claims', desc: 'Help with documentation and paperwork' }
                   ].map((item, idx) => (
-                    <div key={idx} className="bg-gray-50 rounded-lg p-4 border-l-4 border-lsu-purple">
-                      <h4 className="font-semibold text-saints-black">{item.type}</h4>
-                      <p className="text-sm text-gray-600">{item.desc}</p>
+                    <div key={idx} className="feature-card storm-emergency">
+                      <h4 className="feature-title">{item.type}</h4>
+                      <p className="feature-description">{item.desc}</p>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
-                <span className="text-gray-400">Storm Damage Response Image</span>
+              <div className="service-image">
+                <span>Storm Damage Response Image</span>
               </div>
             </div>
           </div>
 
           {/* Outdoor Carpentry Section */}
-          <div id="outdoor-carpentry" className="scroll-mt-24">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="order-2 lg:order-1 bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
-                <span className="text-gray-400">Carpentry Project Image</span>
+          <div id="outdoor-carpentry" className="service-detail">
+            <div className="service-grid">
+              <div className="service-image order-first">
+                <span>Carpentry Project Image</span>
               </div>
-              <div className="order-1 lg:order-2">
-                <h3 className="text-2xl lg:text-3xl font-bold text-saints-black mb-4">
+              <div className="service-content content-order-last">
+                <h3 className="service-detail-title">
                   Outdoor Carpentry
                 </h3>
-                <p className="text-gray-600 mb-6 leading-relaxed">
+                <p className="service-detail-description">
                   Custom fences, decks, and outdoor structures built to last in Louisiana weather. Quality craftsmanship that complements your landscape and stands up to our humidity. Commercial and residential projects, all sizes welcome.
                 </p>
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="features-grid">
                   {[
                     { type: 'Custom Fences', desc: 'Built to handle our weather' },
                     { type: 'Deck Construction', desc: 'Quality materials and craftsmanship' },
                     { type: 'Outdoor Structures', desc: 'Sheds, pergolas, and more' },
                     { type: 'Repairs', desc: 'Fix what storms and time have damaged' }
                   ].map((item, idx) => (
-                    <div key={idx} className="bg-gray-50 rounded-lg p-4 border-l-4 border-old-gold">
-                      <h4 className="font-semibold text-saints-black">{item.type}</h4>
-                      <p className="text-sm text-gray-600">{item.desc}</p>
+                    <div key={idx} className="feature-card outdoor-carpentry">
+                      <h4 className="feature-title">{item.type}</h4>
+                      <p className="feature-description">{item.desc}</p>
                     </div>
                   ))}
                 </div>
@@ -474,57 +438,57 @@ export default function SnowTreePros() {
       </section>
 
       {/* Why Choose Section */}
-      <section className="py-20 px-6 bg-saints-black text-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Why Y'all Choose Snow Tree Pros</h2>
-            <div className="w-20 h-1 bg-lsu-gold mx-auto mb-4"></div>
-            <p className="text-gray-400">Born and raised on tree work in New Orleans</p>
+      <section className="why-choose-section">
+        <div className="why-choose-container">
+          <div className="section-header">
+            <h2 className="section-title">Why Y'all Choose Snow Tree Pros</h2>
+            <div className="title-underline"></div>
+            <p className="section-subtitle">Born and raised on tree work in New Orleans</p>
           </div>
 
-          <div className="grid lg:grid-cols-4 gap-8 text-center">
-            <div className="bg-white/5 backdrop-blur rounded-xl p-6 border border-white/10">
-              <div className="w-16 h-16 bg-lsu-gold rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-saints-black">20</span>
+          <div className="reasons-grid">
+            <div className="reason-card">
+              <div className="reason-icon">
+                <span className="icon-number">20</span>
               </div>
-              <h3 className="text-xl font-bold mb-2">Years Experience</h3>
-              <p className="text-gray-400">Two decades of climbing, cutting, and caring for New Orleans trees</p>
+              <h3 className="reason-title">Years Experience</h3>
+              <p className="reason-description">Two decades of climbing, cutting, and caring for New Orleans trees</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur rounded-xl p-6 border border-white/10">
-              <div className="w-16 h-16 bg-lsu-gold rounded-full flex items-center justify-center mx-auto mb-4">
-                <Shield className="w-8 h-8 text-saints-black" />
+            <div className="reason-card">
+              <div className="reason-icon">
+                <Shield className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Licensed & Insured</h3>
-              <p className="text-gray-400">Complete coverage and professional credentials for your peace of mind</p>
+              <h3 className="reason-title">Licensed & Insured</h3>
+              <p className="reason-description">Complete coverage and professional credentials for your peace of mind</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur rounded-xl p-6 border border-white/10">
-              <div className="w-16 h-16 bg-lsu-gold rounded-full flex items-center justify-center mx-auto mb-4">
-                <Tree className="w-8 h-8 text-saints-black" />
+            <div className="reason-card">
+              <div className="reason-icon">
+                <TreePine className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Non-Invasive Climbing</h3>
-              <p className="text-gray-400">Technical expertise that protects your trees, property, and landscape</p>
+              <h3 className="reason-title">Non-Invasive Climbing</h3>
+              <p className="reason-description">Technical expertise that protects your trees, property, and landscape</p>
             </div>
 
-            <div className="bg-white/5 backdrop-blur rounded-xl p-6 border border-white/10">
-              <div className="w-16 h-16 bg-lsu-gold rounded-full flex items-center justify-center mx-auto mb-4">
-                <Zap className="w-8 h-8 text-saints-black" />
+            <div className="reason-card">
+              <div className="reason-icon">
+                <Zap className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-bold mb-2">Emergency Response</h3>
-              <p className="text-gray-400">Available when storms hit and you need help fast</p>
+              <h3 className="reason-title">Emergency Response</h3>
+              <p className="reason-description">Available when storms hit and you need help fast</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Local Flavor Section */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl lg:text-4xl font-bold text-saints-black mb-6">Born and Raised on Tree Work</h2>
-          <div className="w-20 h-1 bg-lsu-gold mx-auto mb-8"></div>
-          
-          <div className="text-lg text-gray-600 space-y-6 leading-relaxed">
+      <section id="about" className="local-flavor-section">
+        <div className="local-flavor-container">
+          <h2 className="section-title">Born and Raised on Tree Work</h2>
+          <div className="title-underline"></div>
+
+          <div className="content">
             <p>
               Look, anybody can swing a chainsaw around, but it takes real knowledge to understand how our live oaks behave, what our soil does to root systems, and how to work around those historic properties that make New Orleans special.
             </p>
@@ -536,57 +500,45 @@ export default function SnowTreePros() {
       </section>
 
       {/* Portfolio Section */}
-      <section id="portfolio" className="py-20 px-6 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-4xl font-bold text-saints-black mb-4">Recent Projects</h2>
-            <div className="w-20 h-1 bg-lsu-gold mx-auto mb-4"></div>
-            <p className="text-gray-600">A sample of our work across the Greater New Orleans area</p>
+      <section id="portfolio" className="portfolio-section">
+        <div className="portfolio-container">
+          <div className="section-header">
+            <h2 className="section-title">Recent Projects</h2>
+            <div className="title-underline"></div>
+            <p className="section-description">A sample of our work across the Greater New Orleans area</p>
           </div>
 
           {portfolioItems.length > 0 ? (
             <>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+              <div className="portfolio-grid">
                 {portfolioItems.map((project, idx) => (
-                  <div
-                    key={idx}
-                    className="group relative overflow-hidden rounded-xl aspect-[4/3] bg-gray-100"
-                  >
-                    <img
-                      src={project.src}
-                      alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-saints-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                      <div className="absolute bottom-0 left-0 right-0 p-4">
-                        <p className="text-white font-semibold">{project.title}</p>
-                        <p className="text-gray-300 text-sm flex items-center gap-1">
+                  <div key={idx} className="portfolio-item">
+                    <img src={project.src} alt={project.title} />
+                    <div className="portfolio-overlay">
+                      <div className="portfolio-info">
+                        <p className="project-title">{project.title}</p>
+                        <p className="project-location">
                           <MapPin className="w-3 h-3" />
                           {project.location}
                         </p>
                       </div>
                     </div>
-                    <div className="absolute top-3 left-3">
-                      <span className="bg-lsu-gold text-saints-black text-xs font-medium px-2 py-1 rounded-full">
-                        Tree Work
-                      </span>
+                    <div className="category-badge">
+                      Tree Work
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="text-center">
-                <button
-                  onClick={refreshPortfolio}
-                  className="inline-flex items-center gap-2 text-gray-600 hover:text-lsu-purple font-medium transition-colors"
-                >
+              <div className="refresh-button-wrapper">
+                <button onClick={refreshPortfolio} className="refresh-button">
                   <RefreshCw className="w-4 h-4" />
                   Show different projects
                 </button>
               </div>
             </>
           ) : (
-            <div className="text-center py-12 text-gray-500">
+            <div className="portfolio-empty">
               <p>Portfolio images coming soon...</p>
             </div>
           )}
@@ -594,105 +546,92 @@ export default function SnowTreePros() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-20 px-6 bg-saints-black text-white">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4">Ready to Get Started?</h2>
-            <div className="w-20 h-1 bg-lsu-gold mx-auto mb-4"></div>
-            <p className="text-gray-400">Let's discuss your tree and outdoor project needs</p>
+      <section id="contact" className="contact-section">
+        <div className="contact-container">
+          <div className="section-header">
+            <h2 className="section-title">Ready to Get Started?</h2>
+            <div className="title-underline"></div>
+            <p className="section-description">Let's discuss your tree and outdoor project needs</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5 mb-10">
-            <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Name</label>
+          <form onSubmit={handleSubmit} className="contact-form">
+            <div className="form-group">
+              <label>Name</label>
               <input
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className="w-full px-4 py-3 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-lsu-gold transition-all"
                 required
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-5">
-              <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">Email</label>
+            <div className="form-row">
+              <div className="form-group">
+                <label>Email</label>
                 <input
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-lsu-gold transition-all"
                   required
                 />
               </div>
-              <div>
-                <label className="block text-sm font-medium mb-2 text-gray-300">Phone</label>
+              <div className="form-group">
+                <label>Phone</label>
                 <input
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full px-4 py-3 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-lsu-gold transition-all"
                   required
                 />
               </div>
             </div>
 
-            <div>
-              <label className="block text-sm font-medium mb-2 text-gray-300">Tell us about your project</label>
+            <div className="form-group">
+              <label>Tell us about your project</label>
               <textarea
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 rows="4"
-                className="w-full px-4 py-3 rounded-lg bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-lsu-gold transition-all"
                 required
               ></textarea>
             </div>
 
-            <button
-              type="submit"
-              className="w-full bg-lsu-gold hover:bg-old-gold text-saints-black py-4 rounded-lg font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-xl"
-            >
+            <button type="submit" className="submit-button">
               Request a Quote
             </button>
           </form>
 
-          <div className="border-t border-gray-700 pt-10 text-center space-y-6">
+          <div className="contact-info">
             <div>
-              <a
-                href="tel:+15042528493"
-                className="text-2xl font-bold text-lsu-gold hover:text-old-gold transition"
-              >
+              <a href="tel:+15042528493" className="phone-link">
                 (504) 252-8493
               </a>
-              <p className="text-gray-400 mt-2">Call for immediate assistance</p>
+              <p className="phone-description">Call for immediate assistance</p>
             </div>
-            
+
             <div>
-              <a
-                href="mailto:Snowtreenola@gmail.com"
-                className="text-lg text-gray-300 hover:text-lsu-gold transition"
-              >
+              <a href="mailto:Snowtreenola@gmail.com" className="email-link">
                 Snowtreenola@gmail.com
               </a>
             </div>
 
-            <div className="bg-white/5 rounded-lg p-6">
-              <h4 className="text-lsu-gold font-semibold mb-2">Available When You Need Us</h4>
-              <p className="text-gray-400">Always open for emergencies • Regular hours by appointment</p>
-              <p className="text-gray-400 text-sm mt-2">Serving Greater New Orleans Area</p>
+            <div className="availability-card">
+              <h4 className="availability-title">Available When You Need Us</h4>
+              <p className="availability-text">Always open for emergencies • Regular hours by appointment</p>
+              <p className="availability-location">Serving Greater New Orleans Area</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-black text-gray-400 py-8 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm">© 2024 Snow Tree Pros. All rights reserved.</p>
-          <div className="flex gap-6 text-sm">
-            <a href="/privacy-policy" className="text-lsu-gold hover:text-old-gold transition">Privacy Policy</a>
+      <footer className="site-footer">
+        <div className="footer-container">
+          <p className="copyright">© 2024 Snow Tree Pros. All rights reserved.</p>
+          <div className="footer-links">
+            <a href="/privacy-policy" className="privacy-link">Privacy Policy</a>
             <span>•</span>
-            <a href="/terms-of-service" className="hover:text-white transition">Terms of Service</a>
+            <a href="/terms-of-service">Terms of Service</a>
           </div>
         </div>
       </footer>
