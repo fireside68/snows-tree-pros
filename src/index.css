@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 /* Louisiana Color Variables */
 :root {
   --old-gold: #D3BC8D;
@@ -58,9 +59,12 @@
 
 /* Custom New Orleans inspired decorative elements */
 @keyframes float-fleur {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px) rotate(0deg);
   }
+
   50% {
     transform: translateY(-10px) rotate(2deg);
   }
@@ -79,3 +83,4 @@
 .text-shadow-nola {
   text-shadow: 2px 2px 4px rgba(16, 24, 32, 0.8);
 }
+

@@ -4,15 +4,22 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+    colors: {
+      // Include default colors
+      inherit: 'inherit',
+      current: 'currentColor',
+      transparent: 'transparent',
+      black: '#000',
+      white: '#fff',
+      // Your custom colors
+      'old-gold': '#D3BC8D',
+      'saints-black': '#101820',
+      'lsu-purple': '#47167C',
+      'lsu-gold': '#FDD023',
+      'tulane-green': '#006747',
+      'nola-white': '#FDFDFD',
+    },
     extend: {
-      colors: {
-        'old-gold': '#D3BC8D',
-        'saints-black': '#101820',
-        'lsu-purple': '#47167C',
-        'lsu-gold': '#FDD023',
-        'tulane-green': '#006747',
-        'nola-white': '#FDFDFD',
-      },
       fontFamily: {
         'display': ['Playfair Display', 'serif'],
         'body': ['Inter', 'sans-serif'],
